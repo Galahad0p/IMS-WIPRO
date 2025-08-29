@@ -1,0 +1,286 @@
+/* =========================
+   Fonts / Global Reset
+   ========================= */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;500;600&display=swap');
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+:root {
+  --brand: #4f46e5;            /* Indigo-600 */
+  --bg-dark: #0f172a;          /* Slate-900 */
+  --text-dim: #cbd5e1;         /* Slate-300 */
+  --border-subtle: rgba(255,255,255,.18);
+}
+
+/* Base */
+html, body {
+  height: 100%;
+  margin: 0;
+  color: #e5e7eb;
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Background transparent so overlay shows even with external CSS */
+body {
+  background: transparent !important;
+  position: relative;
+}
+
+/* =========================
+   App-wide Background (warehouse)
+   ========================= */
+body::before,
+app-root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    /* tweak .70 for lighter/darker overlay */
+    linear-gradient(to bottom, rgba(15,23,42,.70), rgba(15,23,42,.70)),
+    url("assets/bg-inventory.png") center/cover no-repeat fixed;
+}
+
+/* Layout helper */
+.container {
+  max-width: 1120px;
+  margin: 1.25rem auto;
+  padding: 0 1rem;
+}
+
+/* =========================
+   Header / Navbar (horizontal + sticky)
+   ========================= */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .75rem 1rem;
+  background: rgba(15,23,42,.85);
+  color: #fff;
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(6px);
+}
+
+.navbar-brand {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.6rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav-spacer { flex: 1 1 auto; }
+
+nav ul {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+nav li { display: inline-flex; }
+
+nav a {
+  color: #e5e7eb;
+  text-decoration: none;
+  padding: .45rem .66rem;
+  border-radius: .5rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-weight: 500;
+}
+nav a:hover,
+nav a.active {
+  color: #fff;
+  background: rgba(255,255,255,.10);
+}
+
+.nav-right {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+/* =========================
+   Typography polish
+   ========================= */
+h1, h2 {
+  font-family: 'Pacifico', cursive;
+  color: #fff;
+  margin: 0 0 1rem 0;
+}
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.6rem; }
+p, small { line-height: 1.5; }
+
+/* =========================
+   Cards / Tables / Buttons
+   ========================= */
+.card {
+  border: 1px solid var(--border-subtle);
+  background: rgba(15,23,42,0.65);
+  border-radius: 12px;
+  padding: 1rem;
+  margin: .75rem 0;
+  backdrop-filter: blur(8px);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent;
+  font-size: 0.95rem;
+}
+th, td { padding: .6rem .75rem; }
+th {
+  text-align: left;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border-subtle);
+  font-weight: 600;
+}
+td { border-bottom: 1px solid rgba(255,255,255,.08); }
+
+.actions > button { margin-right: .5rem; }
+
+.btn,
+button {
+  appearance: none;
+  border: none;
+  border-radius: .75rem;
+  padding: .7rem 1.1rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Branded action button with gradient */
+.btn-brand {
+  color: #fff;
+  background: linear-gradient(90deg, #4f46e5, #6366f1);
+  opacity: .98;
+  transition: all .2s ease;
+}
+.btn-brand:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+/* Secondary */
+.btn-ghost {
+  background: transparent;
+  color: #e5e7eb;
+}
+.btn-ghost:hover { background: rgba(255,255,255,.10); }
+
+/* =========================
+   Forms (auth-focused)
+   ========================= */
+label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  margin-bottom: 0.35rem;
+  display: block;
+  text-align: left;
+}
+
+/* Default inputs (lists/filters, etc.) */
+input, select, textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 1rem;
+  padding: .6rem .9rem;
+  outline: none;
+  backdrop-filter: blur(4px);
+  font-size: 1rem;
+  font-weight: 500;
+}
+input::placeholder, textarea::placeholder { color: #9ca3af; }
+
+/* =========================
+   Auth Page (centered card)
+   ========================= */
+.auth-page {
+  min-height: calc(100vh - 64px);      /* minus navbar height */
+  display: flex;
+  justify-content: center;              /* center horizontally */
+  align-items: center;                  /* center vertically */
+  padding: 2rem 1rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;                     /* narrower, cleaner */
+  margin: 0 1rem;
+  background: rgba(15,23,42,0.55);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 18px;
+  padding: 1.75rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+/* Size/center inputs & button inside auth card */
+.auth-card form { display: grid; justify-items: center; }
+.auth-card input,
+.auth-card select,
+.auth-card textarea {
+  width: 80% !important;
+  max-width: 340px !important;
+  min-width: 240px;
+  margin: .5rem auto .9rem;
+  display: block;
+}
+.auth-card button.btn-brand[type="submit"] {
+  width: 80% !important;
+  max-width: 340px !important;
+  min-width: 240px;
+  margin: .75rem auto 0;
+  display: block;
+  font-family: 'Pacifico', cursive;
+  font-size: 1.1rem;
+}
+
+/* Error text */
+.auth-card .error,
+.auth-card p[style*="color:#dc2626"] {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f87171 !important;
+  margin-top: .5rem;
+}
+
+/* =========================
+   Footer
+   ========================= */
+footer {
+  background: rgba(15,23,42,.85);
+  color: #fff;
+  padding: 1rem;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+  backdrop-filter: blur(6px);
+}
+
+/* =========================
+   Responsive
+   ========================= */
+@media (max-width: 768px) {
+  nav { flex-wrap: wrap; }
+  nav ul { flex-wrap: wrap; gap: .4rem; }
+  .auth-card { margin: 0 .5rem; }
+}

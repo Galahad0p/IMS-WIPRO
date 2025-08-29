@@ -1,0 +1,23 @@
+<header>
+  <nav>
+    <!-- Brand -->
+    <a class="navbar-brand" routerLink="/">Inventory</a>
+
+    <!-- Nav links -->
+    <ul>
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Dashboard</a></li>
+      <li><a routerLink="/products" routerLinkActive="active">Products</a></li>
+      <li><a routerLink="/categories" routerLinkActive="active">Categories</a></li>
+      <li><a routerLink="/suppliers" routerLinkActive="active">Suppliers</a></li>
+    </ul>
+
+    <!-- Spacer pushes right-side actions -->
+    <div class="nav-spacer"></div>
+
+    <!-- Auth actions -->
+    <div class="nav-right">
+      <a *ngIf="!authService.isLoggedIn()" class="btn btn-ghost" routerLink="/login">Login</a>
+      <button *ngIf="authService.isLoggedIn()" class="btn btn-ghost" (click)="logout()">Logout</button>
+    </div>
+  </nav>
+</header>
